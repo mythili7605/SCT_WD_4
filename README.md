@@ -68,6 +68,8 @@ http://localhost:8000
 ## 📸 Screenshots
 
 > Dark Mode — Glassmorphic dashboard with circular progress ring and priority task cards
+> <img width="1907" height="902" alt="image" src="https://github.com/user-attachments/assets/f0895068-ce1b-4279-8ae0-c8c01a35d4b3" />
+
 
 ---
 
