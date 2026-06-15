@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pro To-Do Dashboard</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- canvas-confetti library -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body class="dark"> <!-- Default to dark mode for rich visual aesthetic -->
+
+  <div class="container">
+
+    <header>
+      <div class="logo-area">
+        <span class="logo-emoji">📋</span>
+        <h1>Pro To-Do Dashboard</h1>
+      </div>
+      <button id="themeToggle" class="icon-btn" aria-label="Toggle Theme">🌙</button>
+    </header>
+
+    <!-- Glassmorphic Dashboard Panel -->
+    <div class="dashboard-panel">
+      <!-- Circular Progress Visualizer -->
+      <div class="progress-ring-container">
+        <svg class="progress-ring" width="120" height="120">
+          <circle class="progress-ring__circle-bg" stroke="var(--bg-ring-track)" stroke-width="8" fill="transparent" r="50" cx="60" cy="60"/>
+          <circle id="progressRingCircle" class="progress-ring__circle" stroke="var(--accent-glow)" stroke-dasharray="314" stroke-dashoffset="314" stroke-width="8" stroke-linecap="round" fill="transparent" r="50" cx="60" cy="60"/>
+        </svg>
+        <div class="progress-label">
+          <span id="progressPercent">0%</span>
+          <small>Completed</small>
+        </div>
+      </div>
+
+      <!-- Stats Cards -->
+      <div class="stats-grid">
+        <div class="stat-card" id="statCardTotal">
+          <h3>Total Tasks</h3>
+          <p id="totalTasks">0</p>
+        </div>
+        <div class="stat-card" id="statCardCompleted">
+          <h3>Completed</h3>
+          <p id="completedTasks" class="stat-completed-text">0</p>
+        </div>
+        <div class="stat-card" id="statCardPending">
+          <h3>Pending</h3>
+          <p id="pendingTasks" class="stat-pending-text">0</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Task Creation Form -->
+    <div class="task-form-container">
+      <h2>✨ Create New Task</h2>
+      <div class="task-form">
+        <div class="form-group text-input-group">
+          <input type="text" id="taskInput" placeholder="What needs to be done?" autocomplete="off">
+        </div>
+
+        <div class="form-group">
+          <select id="priority">
+            <option value="High">🔴 High</option>
+            <option value="Medium" selected>🟡 Medium</option>
+            <option value="Low">🟢 Low</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <select id="category">
+            <option value="Work">💼 Work</option>
+            <option value="Personal">👤 Personal</option>
+            <option value="Shopping">🛒 Shopping</option>
+            <option value="Idea">💡 Idea</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <input type="date" id="dueDate">
+        </div>
+
+        <button id="addTaskBtn" class="primary-btn">
+          <span>Add Task</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Search, Filter, and Sort Controls -->
+    <div class="controls-panel">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Search tasks...">
+      </div>
+
+      <div class="filter-sort-group">
+        <div class="select-wrapper">
+          <select id="filter">
+            <option value="all">All Tasks</option>
+            <option value="completed">Completed</option>
+            <option value="pending">Pending</option>
+          </select>
+        </div>
+
+        <div class="select-wrapper">
+          <select id="sortBy">
+            <option value="created">📅 Sort by Created</option>
+            <option value="dueDate">⏳ Sort by Due Date</option>
+            <option value="priority">🔥 Sort by Priority</option>
+            <option value="alphabetical">🔤 Sort Alphabetically</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active Task List -->
+    <ul id="taskList" class="task-list"></ul>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
